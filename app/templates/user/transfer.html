@@ -1,0 +1,54 @@
+{% extends 'user/default.html' %}
+
+{% block title %}
+
+        Transfer Cash | Bwave Bank
+
+{% endblock %}
+
+
+
+{% block content %}
+<div class="container p-0">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for category, message in messages %}
+                <div class="alert alert-{{ category }} mt-3" role="alert">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+    <div class="card px-4">
+        <p class="h8 py-3">Payment Details</p>
+        
+        <form action="{{ url_for('transfer') }}" method="post">
+            <div class="row gx-3">
+                <div class="col-12">
+                    <div class="d-flex flex-column">
+                        <p class="text mb-1">Recipient Card Name</p>
+                        <input class="form-control mb-3" type="text" name="card_name" placeholder="Card Name" required>
+                    </div>
+                </div>
+                <div class="col-12">
+                    <div class="d-flex flex-column">
+                        <p class="text mb-1">Recipient Card Number</p>
+                        <input class="form-control mb-3" type="text" name="card_number" placeholder="1234 5678 435678" required>
+                    </div>
+                </div>
+    
+                <div class="col-12">
+                    <div class="d-flex flex-column">
+                        <p class="text mb-1">Amount</p>
+                        <input class="form-control mb-3 pt-2" type="text" name="amount" inputmode="decimal" placeholder="10000 or 2,500.00" required>
+                    </div>
+                </div>
+                <div class="col-12">
+                    <button class="btn btn-primary mb-3 d-flex justify-content-center" type="submit">Pay Now</button>
+                </div>
+            </div>
+        </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,35 @@
+
+{% extends 'user/default.html' %}
+
+{% block content %}
+  <div class="container py-4">
+    <h1 class="mb-4">Transaction History</h1>
+
+    {% if transactions %}
+      <table class="table table-striped">
+        <thead>
+          <tr>
+            <th>Transaction Type</th>
+            <th>Transaction Date</th>
+            <th>Amount</th>
+            <th>Account</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for transaction in transactions %}
+            <tr>
+              <td>{{ transaction.type }}</td>
+              <td>{{ transaction.timestamp }}</td>
+              <td>{{ transaction.amount }}</td>
+              <td>{{ transaction.recipient_card_number }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    {% else %}
+      <div class="alert alert-info" role="alert">
+        No transactions yet. Make a transfer or deposit to see your activity here.
+      </div>
+    {% endif %}
+  </div>
+{% endblock %}

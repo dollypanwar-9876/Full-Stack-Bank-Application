@@ -1,0 +1,105 @@
+﻿{% extends 'user/default.html' %}
+
+{% block title %}
+    My Dashboard | Bwave Bank
+{% endblock %}
+
+{% block content %}
+<div class="py-5">
+    <div class="container px-lg-5">
+        <div class="row g-4 align-items-stretch">
+            <div class="col-lg-7">
+                <div class="card shadow-sm border-0 h-100">
+                    <div class="card-body p-4 p-lg-5">
+                        <div class="d-flex justify-content-between align-items-start mb-4">
+                            <div>
+                                <p class="text-muted mb-2">Welcome back</p>
+                                <h2 class="fw-bold">{{ user.full_name }}</h2>
+                            </div>
+                            <span class="badge bg-success rounded-pill px-3 py-2">Online</span>
+                        </div>
+
+                        <div class="row g-4 mb-4">
+                            <div class="col-md-6">
+                                <div class="p-3 rounded-3 bg-light">
+                                    <p class="text-muted mb-1">Account Number</p>
+                                    <h5 class="fw-bold mb-0">{{ user.card_number|insert_hyphens }}</h5>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="p-3 rounded-3 bg-light">
+                                    <p class="text-muted mb-1">Available Balance</p>
+                                    <h5 class="fw-bold mb-0">{{ "{:,.2f}".format(user.balance) }}</h5>
+                                </div>
+                            </div>
+                        </div>
+
+                        <p class="lead mb-4">
+                            Your secure banking dashboard is ready. Use your card number and account name to manage payments, transfers, deposits, and recharge services.
+                        </p>
+
+                        <div class="d-flex flex-wrap gap-2">
+                            <a href="{{ url_for('transfer') }}" class="btn btn-primary">Transfer Money</a>
+                            <a href="{{ url_for('deposit') }}" class="btn btn-outline-primary">Deposit Funds</a>
+                            <a href="{{ url_for('transaction_history') }}" class="btn btn-outline-secondary">View History</a>
+                        </div>
+
+                        <div class="mt-4">
+                            <h5 class="fw-semibold mb-3">Recent Activity</h5>
+                            {% if transactions %}
+                                <div class="list-group">
+                                    {% for transaction in transactions %}
+                                        <div class="list-group-item d-flex justify-content-between align-items-center">
+                                            <div>
+                                                <div class="fw-semibold">{{ transaction.type }}</div>
+                                                <div class="text-muted small">{{ transaction.recipient_name }}</div>
+                                            </div>
+                                            <div class="text-end">
+                                                <div class="fw-semibold">{{ "{:,.2f}".format(transaction.amount) }}</div>
+                                                <div class="text-muted small">{{ transaction.timestamp.strftime('%b %d, %Y') }}</div>
+                                            </div>
+                                        </div>
+                                    {% endfor %}
+                                </div>
+                            {% else %}
+                                <div class="alert alert-info mb-0">No recent activity yet.</div>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-5">
+                <div class="card shadow-sm border-0 h-100 bg-dark text-white">
+                    <div class="card-body p-4 p-lg-5">
+                        <div class="d-flex align-items-center justify-content-between mb-4">
+                            <h4 class="mb-0">Bwave Card</h4>
+                            <span class="badge bg-light text-dark">Active</span>
+                        </div>
+
+                        <div class="rounded-4 p-4 mb-4" style="background: linear-gradient(135deg, #1f3c88, #4f69c6);">
+                            <p class="small text-white-50 mb-2">Card Number</p>
+                            <h4 class="fw-bold mb-4">{{ user.card_number|insert_hyphens }}</h4>
+                            <div class="d-flex justify-content-between align-items-end">
+                                <div>
+                                    <p class="small text-white-50 mb-1">Card Holder</p>
+                                    <p class="mb-0 fw-semibold">{{ user.full_name }}</p>
+                                </div>
+                                <div class="text-end">
+                                    <p class="small text-white-50 mb-1">Balance</p>
+                                    <p class="mb-0 fw-semibold">{{ "{:,.2f}".format(user.balance) }}</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-white text-dark rounded-3 p-3">
+                            <p class="mb-1 text-muted small">Quick Note</p>
+                            <p class="mb-0">Keep your account details secure and review your recent activity often.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
